@@ -4,7 +4,7 @@ Tags: price table, pricing table, pricing, gutenberg, block
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -73,6 +73,13 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 1.3.4 - 17/12/2026 =
+* Fixed: Pricing card overflow on mobile & tablet
+* Fixed: Editor settings conflict with other Essential Blocks plugins
+* Improved: Switch controls visibility in block settings
+* Improved: Compatibility with WordPress 7.2
+* Few minor bug fixes & improvements
 
 = 1.3.3 - 15/11/2026 =
 * Fixed: Unsaved changes issue in editor
