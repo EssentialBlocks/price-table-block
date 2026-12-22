@@ -96,27 +96,48 @@ class Price_Table_Helper
                 true
             );
 
-            wp_localize_script('eb-price-table-blocks-controls-util', 'EssentialBlocksLocalize', array(
+            /**
+             * `PriceTableBlockLocalize`, not `EssentialBlocksLocalize`.
+             *
+             * wp_localize_script() prints a plain global `var`. Every Essential
+             * Blocks plugin printed the same name, so whichever printed last
+             * replaced everyone else's data, and the bundles read it at render
+             * time; a last printer without `responsiveBreakpoints` turned every
+             * plugin's editor media queries into `max-width: undefinedpx`.
+             *
+             * The build maps the free `EssentialBlocksLocalize` /
+             * `eb_conditional_localize` references in dist/modules.js onto these
+             * names (config/localize.js, config/modules.webpack.config.js).
+             */
+            wp_localize_script('eb-price-table-blocks-controls-util', 'PriceTableBlockLocalize', array(
                 // Kept as a float: the bundled controls JS compares it numerically
                 // (`eb_wp_version >= 5.8`). Changing the type would break that check.
                 'eb_wp_version' => (float) get_bloginfo('version'),
+                'eb_wp_version_string' => get_bloginfo('version'),
                 'rest_rootURL' => get_rest_url(),
+                'eb_plugins_url' => PRICE_TABLE_BLOCKS_ADMIN_URL,
+                'ajax_url' => admin_url('admin-ajax.php'),
 				'fontAwesome' => "true",
+                'googleFont' => 'true',
+                'is_pro_active' => 'false',
                 /**
                  * StyleComponent builds the editor preview's media queries from
-                 * `EssentialBlocksLocalize.responsiveBreakpoints`. Without it the
-                 * editor emitted `@media all and (max-width: undefinedpx)`, so every
+                 * `responsiveBreakpoints`. Without it the editor emitted
+                 * `@media all and (max-width: undefinedpx)`, so every
                  * tablet/mobile rule was discarded in the editor preview.
                  */
                 'responsiveBreakpoints' => self::get_responsive_breakpoints(),
+                // Destructured / indexed without an optional chain by the controls.
+                'all_blocks' => (object) array(),
+                'all_blocks_default' => (object) array(),
             ));
 
             if ($hook == 'post-new.php' || $hook == 'post.php') {
-                wp_localize_script('eb-price-table-blocks-controls-util', 'eb_conditional_localize', array(
+                wp_localize_script('eb-price-table-blocks-controls-util', 'PriceTableBlockConditionalLocalize', array(
                     'editor_type' => 'edit-post'
                 ));
             } else if ($hook == 'site-editor.php' || $pagenow == 'themes.php') {
-                wp_localize_script('eb-price-table-blocks-controls-util', 'eb_conditional_localize', array(
+                wp_localize_script('eb-price-table-blocks-controls-util', 'PriceTableBlockConditionalLocalize', array(
                     'editor_type' => 'edit-site'
                 ));
             }

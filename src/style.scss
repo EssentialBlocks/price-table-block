@@ -643,8 +643,12 @@
 		display: block;
 	}
 
+	// Once .eb-pricing stops being flex, a content-box `width: 100%` adds the
+	// item's padding and border on top of the container width and the page
+	// scrolls sideways. `auto` fills the container including padding, border
+	// and margin, which is what the flex layout gives on desktop.
 	.eb-pricing .eb-pricing-item {
-		width: 100%;
+		width: auto;
 	}
 
 	.eb-pricing .eb-pricing-item,
@@ -854,7 +858,7 @@
 
 	.eb-pricing .eb-pricing-item,
 	.eb-pricing.style-2 .eb-pricing-item {
-		width: 100%;
+		width: auto;
 		margin: 0 auto 30px auto;
 	}
 }
@@ -865,7 +869,7 @@
 	}
 
 	.eb-pricing .eb-pricing-item {
-		width: 100%;
+		width: auto;
 	}
 
 	.eb-pricing .eb-pricing-item,
