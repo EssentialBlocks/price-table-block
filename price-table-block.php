@@ -2,11 +2,11 @@
 
 /**
  * Plugin Name:     Price Table Block
- * Plugin URI:         https://essential-blocks.com
+ * Plugin URI:         https://essential-blocks.com/
  * Description:     Instantly create beautiful pricing menu for eCommerce website
  * Version:         1.3.4
  * Author:          WPDeveloper
- * Author URI:         https://wpdeveloper.net
+ * Author URI:         https://wpdeveloper.com/
  * License:         GPL-3.0-or-later
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:     price-table-block
