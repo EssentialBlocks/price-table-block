@@ -74,7 +74,7 @@ Yes, it will work with any standard WordPress theme.
 
 == Changelog ==
 
-= 1.3.4 - 17/12/2026 =
+= 1.3.4 - 22/12/2026 =
 * Fixed: Pricing card overflow on mobile & tablet
 * Fixed: Editor settings conflict with other Essential Blocks plugins
 * Improved: Switch controls visibility in block settings
